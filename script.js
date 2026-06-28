@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const headerScrollThreshold = 50;
 
   window.addEventListener('scroll', () => {
+    if (!header) return;
     const scrollY = window.scrollY;
     if (scrollY > headerScrollThreshold) {
       header.classList.add('scrolled');
@@ -18,6 +19,10 @@ document.addEventListener('DOMContentLoaded', () => {
 // 元素进入视口时添加动画类
 document.addEventListener('DOMContentLoaded', () => {
   const observers = document.querySelectorAll('.animate-on-scroll');
+  if (!observers.length || !('IntersectionObserver' in window)) {
+    observers.forEach(el => el.classList.add('visible'));
+    return;
+  }
 
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -38,41 +43,59 @@ document.addEventListener("DOMContentLoaded", function () {
   const menuToggle = document.getElementById("menuToggleContainer");
   const menuToggleOverlay = document.getElementById("menuToggleOverlay");
   const menuSlideImage = document.getElementById("menuSlideImage");
-  const navbar = menuSlideImage.querySelector(".navbar");
-  const menuPage = menuSlideImage.querySelector("#menu-page"); // ✅ 新增
+  const navbar = menuSlideImage?.querySelector(".navbar");
+  const menuPage = menuSlideImage?.querySelector("#menu-page");
 
   // 打开滑出图
-  menuToggle.addEventListener("click", function () {
+  function openMenu() {
+    if (!menuSlideImage) return;
     menuSlideImage.classList.add("active");
-    navbar.classList.remove("navbar-reveal");
-    menuPage.classList.add("active"); // ✅ 同时显示五个文本
+    navbar?.classList.remove("navbar-reveal");
+    menuPage?.classList.add("active");
     // 判断是否为手机端
 const isMobile = window.innerWidth <= 768;
 
 if (isMobile) {
-  navbar.classList.add("navbar-reveal");
+  navbar?.classList.add("navbar-reveal");
 } else {
   setTimeout(() => {
-    navbar.classList.add("navbar-reveal");
+    navbar?.classList.add("navbar-reveal");
   }, 300);
 }
+  }
+
+  function closeMenu() {
+    menuSlideImage?.classList.remove("active");
+    menuPage?.classList.remove("active");
+  }
+
+  menuToggle?.addEventListener("click", openMenu);
+  menuToggle?.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openMenu();
+    }
   });
 
   // 关闭滑出图
-  if (menuToggleOverlay) {
-    menuToggleOverlay.addEventListener("click", function () {
-      menuSlideImage.classList.remove("active");
-      menuPage.classList.remove("active"); // ✅ 同时隐藏五个文本
-    });
-  }
+  menuToggleOverlay?.addEventListener("click", closeMenu);
+  menuToggleOverlay?.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      closeMenu();
+    }
+  });
 });
 
 // 图片画廊逻辑（拖动 + 自动吸附）
 document.addEventListener("DOMContentLoaded", () => {
   const wrapper = document.querySelector(".gallery-scroll-wrapper");
+  if (!wrapper) return;
+
   const items = wrapper.querySelectorAll(".gallery-item");
+  if (!items.length) return;
   
-  scrollToCenter(4); // 初始居中第五张
+  scrollToCenter(Math.min(4, items.length - 1)); // 初始居中第五张，图片不足时取最后一张
 
   function scrollToCenter(index) {
     const item = items[index];
@@ -178,16 +201,16 @@ document.addEventListener("DOMContentLoaded", () => {
     gallery.addEventListener('mousemove', (e) => {
       updateCursorPosition(e);
       if (!isDragging) return;
-cursorCore.style.transform = `translate(-50%, -50%)`;
-  cursorArrows.style.transform = `translate(-50%, -50%)`;
+      if (cursorCore) cursorCore.style.transform = `translate(-50%, -50%)`;
+      if (cursorArrows) cursorArrows.style.transform = `translate(-50%, -50%)`;
       const delta = e.pageX - dragStartX;
       gallery.scrollLeft = scrollStartLeft - delta;
     });
 
     document.addEventListener('mouseup', () => {
   if (!isDragging) return;
-cursorCore.style.transform = `translate(-50%, -50%)`;
-  cursorArrows.style.transform = `translate(-50%, -50%)`;
+  if (cursorCore) cursorCore.style.transform = `translate(-50%, -50%)`;
+  if (cursorArrows) cursorArrows.style.transform = `translate(-50%, -50%)`;
   isDragging = false;
   gallery.style.scrollBehavior = 'smooth';
 
@@ -208,6 +231,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const hamburgerIcon = document.getElementById("hamburgerIcon");
   const menuText = document.querySelector(".menu-text");
   const menuToggle = document.getElementById("menuToggleContainer");
+  if (!hamburgerIcon || !menuText || !menuToggle) return;
 
   // 图片路径
   const blackIcon = "images/hamburger-icon-black.png";
@@ -256,6 +280,7 @@ document.addEventListener("DOMContentLoaded", function () {
 // 给滑出菜单中的当前页面链接加上 .current-page
 document.addEventListener("DOMContentLoaded", () => {
   const links = document.querySelectorAll(".menu-links a");
+  if (!links.length) return;
   const currentPath = window.location.pathname.split("/").pop(); // 取最后部分 e.g. menu.html
 
   links.forEach(link => {
@@ -264,4 +289,3 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
-

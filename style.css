@@ -246,7 +246,7 @@ body.dark-navbar .btn-prenota {
     left: 0;
     width: 30%;
     height: 50%;
-    background-image: url('images/background1.jpg');
+    background-image: url('images/banner-main.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -931,11 +931,11 @@ body.dark-navbar .btn-prenota {
 
 /* 个别图标样式：根据你上传的图片命名 */
 .icon-pink-roll {
-  background-image: url('icon-sushi-menu.png');
+  background-image: url('images/icon-sushi-menu.png');
 }
 
 .icon-green-leaf {
-  background-image: url('icon-doufu-menu.png');
+  background-image: url('images/icon-doufu-menu.png');
 }
 .icon-sushi-menu {
   background-image: url('images/icon-sushi-menu.png');
