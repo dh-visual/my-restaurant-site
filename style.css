@@ -1644,13 +1644,18 @@ body.home-page.dark-navbar .menu-toggle:hover .menu-text {
 
 .menu-slide-image {
   position: fixed;
-  top: -100%;
+  top: 0;
   left: 0;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
   background-color: #000;
   z-index: 9998;
-  transition: top 0.6s ease;
+  /* 按自身高度移出屏幕，避免手机地址栏变化导致 -100% 与 100vh 不一致。 */
+  transform: translateY(-100%);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.6s ease, visibility 0s linear 0.6s;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1665,7 +1670,10 @@ body.home-page.dark-navbar .menu-toggle:hover .menu-text {
 
 /* 激活状态：滑下展示 */
 .menu-slide-image.active {
-  top: 0;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
 }
 
 /* ✅ 使用首页布局，应用于滑出图里的导航栏 */
@@ -1736,11 +1744,11 @@ body.home-page.dark-navbar .menu-toggle:hover .menu-text {
 }
 
 .menu-page {
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: 100vh;
+  height: 100%;
   z-index: 999;
   display: flex;
   justify-content: center;

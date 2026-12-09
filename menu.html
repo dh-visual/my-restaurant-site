@@ -1,172 +1,70 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Menu - Milano 168</title>
-  <meta name="description" content="Scopri il menu di Milano 168: sushi, cucina giapponese, sapori cinesi e proposte fusion alla carta e All You Can Eat.">
+  <title>Menu e asporto - Milano 168</title>
+  <meta name="description" content="Sushi, dim sum e cucina fusion da asporto. Scegli i tuoi piatti, ordina online e ritira da Milano 168 a Milano.">
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="ordering.css">
+  <script src="ordering-config.js" defer></script>
+  <script src="contact-links.js" defer></script>
+  <script src="menu-data.js" defer></script>
+  <script src="ordering.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
-<body class="dark-navbar">
-
-  <!-- 导航栏：完全复用首页 -->
-  <header class="main-header">
-    <nav class="navbar">
-      <div class="navbar-left clickable-area menu-toggle" id="menuToggleContainer" role="button" tabindex="0" aria-label="Apri il menu di navigazione">
-  <img src="images/hamburger-icon-white.png" alt="Menu" class="hamburger-icon" id="hamburgerIcon" />
-  <span class="btn-prenota menu-text">MENU</span>
-</div>
-      <div class="navbar-center">
-        <a href="index.html" class="logo-link">
-          <img src="images/168_logo.png" alt="Logo" class="logo" />
-        </a>
+<body class="dark-navbar ordering-page">
+  <header class="main-header"><nav class="navbar">
+    <div class="navbar-left clickable-area menu-toggle" id="menuToggleContainer" role="button" tabindex="0" aria-label="Apri il menu di navigazione"><img src="images/hamburger-icon-black.png" alt="" class="hamburger-icon" id="hamburgerIcon"><span class="btn-prenota menu-text">MENU</span></div>
+    <div class="navbar-center"><a href="index.html" class="logo-link"><img src="images/168_logo.png" alt="Milano 168" class="logo"></a></div>
+    <div class="navbar-right"><a href="contatti.html" class="btn-prenota">PRENOTA</a></div>
+  </nav></header>
+  <main class="order-main">
+    <section id="all-you-can-eat" class="ayce-section order-container" aria-labelledby="ayce-title">
+      <div class="ayce-heading"><div><p class="order-eyebrow">A TAVOLA, SENZA FRETTA</p><h1 id="ayce-title">All You Can Eat</h1></div><p>Un incontro di sapori.<br> Tutto il piacere di scegliere.</p></div>
+      <div class="ayce-prices">
+        <article class="ayce-card"><p class="order-eyebrow">LUNEDÌ – VENERDÌ</p><h3>Pranzo</h3><p class="ayce-price">16<span>,00 €</span></p><p class="ayce-per-person">a persona</p><div class="ayce-child"><span>Bambini sotto i 120 cm</span><strong>8,00 €</strong></div></article>
+        <article class="ayce-card"><p class="order-eyebrow">SABATO, DOMENICA E FESTIVI</p><h3>Pranzo weekend</h3><p class="ayce-price">20<span>,00 €</span></p><p class="ayce-per-person">a persona</p><div class="ayce-child"><span>Bambini sotto i 120 cm</span><strong>10,00 €</strong></div></article>
+        <article class="ayce-card ayce-evening"><p class="order-eyebrow">TUTTI I GIORNI</p><h3>Cena</h3><p class="ayce-price">28<span>,00 €</span></p><p class="ayce-per-person">a persona</p><div class="ayce-child"><span>Bambini sotto i 120 cm</span><strong>14,00 €</strong></div></article>
       </div>
-      <div class="navbar-right">
-        <a href="contatti.html" class="btn-prenota">PRENOTA</a>
-      </div>
-    </nav>
-  </header>
-
-<main style="margin-top: 120px;">
-    <!-- MENU 标题区 -->
-    <section class="menu-header-section">
-      <div class="menu-header-container">
-        <h1 class="menu-title">MENU</h1>
-        <img src="images/icon-chopsticks.png" alt="Chopsticks Icon" class="menu-icon-right">
+      <div class="ayce-footer"><p>La formula All You Can Eat è disponibile al ristorante.</p><nav class="menu-section-links" aria-label="Menu e prenotazioni"><a class="order-text-button" href="#come-ordinare">Prenota il tuo tavolo</a><a class="order-text-button" href="#ordina">Menu asporto</a><a class="order-text-button" href="Menu%20take%20away%2019_03%20_compressed.pdf" target="_blank" rel="noopener">Menu PDF</a></nav></div>
+    </section>
+    <section class="order-service order-container" aria-label="Come ordinare">
+      <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 11h16l2 17H6zM12 12V8a4 4 0 0 1 8 0v4"/></svg><h3>Scegli con calma</h3><p>Sushi, dim sum e sapori orientali.<br> Componi il tuo menu preferito.</p></div>
+      <div><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M16 9v8l5 3"/></svg><h3>Invia il tuo ordine</h3><p>Invia il riepilogo via SMS o WhatsApp.<br> Concorda il ritiro con il ristorante.</p></div>
+      <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m4 13 3-8h18l3 8M6 13v14h20V13M4 13h24M12 27V17h8v10"/></svg><h3>Passa da noi</h3><p>Viale Edoardo Jenner, 29 · Milano.<br> Ritira e paga in ristorante.</p></div>
+    </section>
+    <section id="ordina" class="order-catalog order-container" aria-labelledby="catalog-title">
+      <div class="catalog-heading"><div><p class="order-eyebrow">DA ASPORTO</p><h2 id="catalog-title">Cosa ti va oggi?</h2></div><button id="show-last-order" class="order-text-button" type="button" hidden>Il mio ordine</button></div>
+      <div id="connection-notice" class="order-notice" role="status">Caricamento del menu…</div>
+      <div class="catalog-layout">
+        <nav class="category-rail" aria-label="Categorie del menu"><span class="order-eyebrow">ESPLORA IL MENU</span><div id="category-list"></div></nav>
+        <div class="dish-column">
+          <div class="catalog-tools"><label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="sr-only">Cerca un piatto o un ingrediente</span><input id="dish-search" type="search" placeholder="Cerca piatti, ingredienti o numero…" autocomplete="off"></label><label class="order-filter"><input id="only-orderable" type="checkbox"> Solo ordinabili</label></div>
+          <div id="dish-list" aria-live="polite"></div>
+          <noscript><p>Attiva JavaScript per consultare il menu interattivo. Puoi anche <a href="Menu%20take%20away%2019_03%20_compressed.pdf">aprire il PDF</a>.</p></noscript>
+          <div class="allergy-note"><strong>Un’attenzione in più.</strong><p>Per allergie o intolleranze, contatta il ristorante prima di ordinare al <a href="tel:+393425751557">+39 3425751557</a>. Ingredienti e riferimenti sono consultabili nel menu PDF. Alcuni prodotti possono essere surgelati.</p></div>
+        </div>
+        <aside class="desktop-cart" aria-label="Il tuo ordine"><div class="cart-content" data-cart-view></div></aside>
       </div>
     </section>
-
-    <!-- HERO 主图区域 -->
-    <section class="menu-hero-section">
-      <div class="menu-hero-image-wrapper">
-        <img src="images/menu-hero.jpg" alt="Menu sushi Milano 168">
-      </div>
-    </section>
-
-    <!-- 文本介绍 -->
-    <section class="menu-intro-section">
-  <div class="main-intro-text">
-    <p>
-      Una cucina contemporanea che unisce con passione l’arte del sushi e 
-      <span class="icon-sushi-menu"></span>
-      i sapori autentici cinesi,
-      <span class="icon-doufu-menu"></span>
-      in un equilibrio raffinato tra creatività, tradizione e ingredienti di alta qualità.
-    </p>
-    <a href="menu168.pdf" class="btn-discover-menu" download>SCOPRI IL MENU</a>
-  </div>
-</section>
-
-
-    <!-- ✅ 新增画廊区 -->
-    <section class="gallery-scroll-section">
-<div class="gallery-scroll-wrapper">
-  <div class="gallery-item"><img src="images/menu1.jpg" alt="Sushi Milano 168" class="gallery-image" loading="lazy"></div>
-  <div class="gallery-item"><img src="images/menu2.jpg" alt="Piatto giapponese Milano 168" class="gallery-image" loading="lazy"></div>
-  <div class="gallery-item"><img src="images/menu3.jpg" alt="Specialità fusion Milano 168" class="gallery-image" loading="lazy"></div>
-  <div class="gallery-item"><img src="images/menu4.jpg" alt="Piatto creativo del menu" class="gallery-image" loading="lazy"></div>
-  <div class="gallery-item"><img src="images/menu5.jpg" alt="Selezione sushi del menu" class="gallery-image" loading="lazy"></div>
-  <div class="gallery-item"><img src="images/menu6.jpg" alt="Specialità alla carta Milano 168" class="gallery-image" loading="lazy"></div>
-  <div class="gallery-item"><img src="images/menu7.jpg" alt="Piatto di pesce Milano 168" class="gallery-image" loading="lazy"></div>
-  <div class="gallery-item"><img src="images/menu8.jpg" alt="Proposta All You Can Eat" class="gallery-image" loading="lazy"></div>
-  <div class="gallery-item"><img src="images/menu9.jpg" alt="Sushi contemporaneo Milano 168" class="gallery-image" loading="lazy"></div>
-</div>
-    </section>
+    <section id="come-ordinare" class="contact-order-section order-container" aria-labelledby="contact-order-title"><div class="contact-order-frame"><h2 id="contact-order-title">Come ordinare</h2><div class="contact-order-actions"><a href="tel:+393425751557">Chiama +39 3425751557</a><a data-whatsapp-order href="https://wa.me/393425751557?text=Buongiorno%2C%20vorrei%20informazioni%20per%20un%20ordine%20o%20una%20prenotazione%20da%20Milano%20168." target="_blank" rel="noopener noreferrer">Ordina su WhatsApp</a></div><p>* Alcuni prodotti possono essere surgelati o abbattuti all’origine.</p><p>Per allergie e intolleranze, chiedi al personale prima di ordinare.</p></div></section>
   </main>
-
-<!-- Esperienza / Prenota section -->
-<section class="experience-section">
-  <div class="experience-wrapper">
-    <h2 class="experience-title">Un’esperienza<br>memorabile</h2>
-    <div class="experience-image-wrapper">
-      <img src="images/experience.jpg" alt="Piatto signature Milano 168" class="experience-image" loading="lazy">
-    </div>
+  <dialog id="message-dialog" class="order-dialog" aria-labelledby="message-title"><div class="dialog-bar"><h2 id="message-title">Il testo del tuo ordine</h2><button type="button" class="dialog-close" data-close aria-label="Chiudi">×</button></div><p class="form-hint">Copia il testo e invialo al ristorante. L’ordine richiede la nostra conferma.</p><label class="sr-only" for="message-text">Riepilogo da copiare</label><textarea id="message-text" readonly rows="12"></textarea><button type="button" class="order-button full-width" data-action="copy-order">Copia il riepilogo</button></dialog>
+  <button id="mobile-cart-button" class="mobile-cart-button" type="button" aria-haspopup="dialog" hidden><span>Il tuo ordine <span id="mobile-cart-count">0</span></span><strong id="mobile-cart-total">0,00 €</strong></button>
+  <dialog id="cart-dialog" class="order-dialog cart-dialog" aria-labelledby="mobile-cart-title"><div class="dialog-bar"><h2 id="mobile-cart-title">Il tuo ordine</h2><button type="button" class="dialog-close" data-close aria-label="Chiudi il carrello">×</button></div><div class="cart-content" data-cart-view></div></dialog>
+  <dialog id="checkout-dialog" class="order-dialog" aria-labelledby="checkout-title"><div class="dialog-bar"><div><p class="order-eyebrow">MANCA SOLO UN PASSO</p><h2 id="checkout-title">Il tuo ritiro</h2></div><button type="button" class="dialog-close" data-close aria-label="Chiudi">×</button></div>
+    <form id="checkout-form" class="order-form"><div id="checkout-summary"></div><label>Nome e cognome<input name="customerName" required minlength="2" maxlength="80" autocomplete="name"></label><label>Numero di telefono<input name="phone" type="tel" required minlength="6" maxlength="30" autocomplete="tel" placeholder="Il tuo recapito"></label><label>Quando vuoi ritirare?<select name="pickupAt" required><option value="">Seleziona un orario</option></select></label><p class="form-hint">Orari locali del ristorante · Milano.</p><label>Note per la cucina <span class="optional">(facoltative)</span><textarea name="notes" maxlength="500" rows="3" placeholder="Preferenze o richieste per il tuo ordine"></textarea></label><p class="form-hint">Per allergie, chiama il ristorante prima di inviare l’ordine. Nome e telefono saranno usati per gestire il ritiro.</p><p id="checkout-error" class="form-error" role="alert"></p><button id="submit-order" type="submit" class="order-button full-width">Invia ordine</button><p class="checkout-footnote">Pagamento al ritiro · L’ordine deve essere confermato dal ristorante.</p></form>
+  </dialog>
+  <dialog id="status-dialog" class="order-dialog" aria-labelledby="status-title"><div class="dialog-bar"><div><p class="order-eyebrow">MILANO 168 · ASPORTO</p><h2 id="status-title">Il tuo ordine</h2></div><button type="button" class="dialog-close" data-close aria-label="Chiudi">×</button></div><div id="order-status-content"></div><p id="tracking-error" class="form-error" role="alert"></p><button type="button" id="refresh-order" class="order-button full-width">Aggiorna stato</button></dialog>
+  <div id="order-toast" class="order-toast" role="status"></div>
+  <footer class="footer-info"><div class="footer-columns"><div class="footer-column"><h4>DOVE SIAMO</h4><p>Milano 168<br>Viale Edoardo Jenner, 29<br>20158 Milano</p></div><div class="footer-column"><h4>ORARI</h4><p>Aperti tutti i giorni<br>18:30-23:30</p></div><div class="footer-column"><h4>CONTATTI</h4><p>Tel: <a href="tel:+393425751557">+39 3425751557</a></p></div><div class="footer-column icon-only"><a href="https://www.instagram.com/168_chinese_township/" target="_blank" rel="noopener noreferrer"><img src="images/insicon.png" alt="Instagram" loading="lazy"></a></div></div></footer>
+  <div class="order-endnote order-container"><span>Milano 168 · P.IVA 12783926415</span><a id="admin-link" href="admin.html">Area ristorante</a></div>
+  <div id="menuSlideImage" class="menu-slide-image">
+    <img src="images/menu-slide.jpg" alt="">
+    <header class="main-header overlay-header"><nav class="navbar"><div class="navbar-left clickable-area menu-toggle" id="menuToggleOverlay" role="button" tabindex="0" aria-label="Chiudi il menu di navigazione"><img src="images/hamburger-icon-white.png" alt="" class="hamburger-icon"><span class="btn-prenota menu-text">MENU</span></div><div class="navbar-center"><a href="index.html" class="logo-link"><img src="images/168_logo.png" alt="Milano 168" class="logo"></a></div><div class="navbar-right"><a href="contatti.html" class="btn-prenota">PRENOTA</a></div></nav></header>
+    <div id="menu-page" class="menu-page"><div class="menu-links"><div><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="filosofia.html">Filosofia</a></div><div><a href="location.html">Location</a><a href="contatti.html">Contatti</a></div></div></div>
   </div>
-
-  <!-- PRENOTA 浮于中央 -->
-  <a href="contatti.html" class="experience-overlay-global">PRENOTA</a>
-</section>
-
-<!-- 页脚信息 -->
-<footer class="footer-info">
-  <div class="footer-columns">
-    <div class="footer-column">
-      <h4>DOVE SIAMO</h4>
-      <p>Milano 168<br>Viale Edoardo Jenner, 29<br>20158 Milano</p>
-    </div>
-    <div class="footer-column">
-      <h4>ORARI</h4>
-      <p>Aperti tutti i giorni<br>18:30-23:30</p>
-    </div>
-    <div class="footer-column">
-      <h4>CONTATTI</h4>
-      <p>Tel: <a href="tel:+390297381672">+39 02 9738 1672</a></p>
-    </div>
-    <div class="footer-column icon-only">
-  <a href="https://www.instagram.com/168_chinese_township/" target="_blank" rel="noopener noreferrer">
-    <img src="images/insicon.png" alt="Instagram" loading="lazy" />
-  </a>
-</div>
-  </div>
-</footer>
-
-<div class="footer-bottom">
-  <div class="footer-bottom-left">
-    <a href="#">Privacy Policy</a> – 
-    <a href="#">Cookie Policy</a> – 
-    <a href="#">Credits</a>
-  </div>
-  <div class="footer-bottom-right">
-    P.IVA: 12783926415
-  </div>
-</div>
-
-<script src="script.js"></script>
-
-<!-- ✅ 全屏滑出菜单背景图（缺失的部分） -->
-<div id="menuSlideImage" class="menu-slide-image">
-  <img src="images/menu-slide.jpg" alt="Menu Slide Image" />
-
-  <!-- ✅ 改成主导航完全一致的结构和 class -->
-  <header class="main-header overlay-header">
-    <nav class="navbar">
-      <div class="navbar-left clickable-area menu-toggle" id="menuToggleOverlay" role="button" tabindex="0" aria-label="Chiudi il menu di navigazione">
-        <img src="images/hamburger-icon-white.png" alt="Menu" class="hamburger-icon" />
-        <span class="btn-prenota menu-text">MENU</span>
-      </div>
-      <div class="navbar-center">
-        <a href="index.html" class="logo-link">
-          <img src="images/168_logo.png" alt="Logo" class="logo" />
-        </a>
-      </div>
-      <div class="navbar-right">
-        <a href="contatti.html" class="btn-prenota">PRENOTA</a>
-      </div>
-    </nav>
-  </header>
-
-  <div id="menu-page" class="menu-page">
-  <div class="menu-links">
-    <div>
-      <a href="index.html">Home</a>
-      <a href="menu.html">Menu</a>
-      <a href="filosofia.html">Filosofia</a>
-    </div>
-    <div>
-      <a href="location.html">Location</a>
-      <a href="contatti.html">Contatti</a>
-    </div>
-  </div>
-</div>
-</div>
-
-<div class="custom-cursor">
-  <img src="images/cursor-circle-large.png" class="cursor-core" />
-  <img src="images/cursor-arrows-large.png" class="cursor-arrows" />
-</div>
-
 </body>
 </html>
