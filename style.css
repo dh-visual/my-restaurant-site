@@ -1668,6 +1668,12 @@ body.home-page.dark-navbar .menu-toggle:hover .menu-text {
   object-fit: cover;
 }
 
+/* Keep the stock photograph sharp while separating the white navigation text. */
+.menu-slide-image > img {
+  filter: brightness(0.55);
+  object-position: center;
+}
+
 /* 激活状态：滑下展示 */
 .menu-slide-image.active {
   transform: translateY(0);
