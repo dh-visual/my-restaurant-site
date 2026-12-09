@@ -5,10 +5,12 @@
   const money = value => new Intl.NumberFormat('it-IT', { style:'currency', currency:'EUR' }).format(value / 100);
   const time = value => new Intl.DateTimeFormat('it-IT', { timeZone:'Europe/Rome', weekday:'long', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }).format(new Date(value));
   const smsMode = window.ORDERING_CONFIG?.orderChannel !== 'server';
+  const liveRequired = window.ORDERING_CONFIG?.requireLiveMenu === true;
   const contact = window.MilanoContact;
   const storage = { get(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } }, set(key,value) { try { localStorage.setItem(key,JSON.stringify(value)); } catch { /* Private browsing can disable storage. */ } } };
   let base = String(window.ORDERING_CONFIG?.apiBase || '').replace(/\/$/,'');
-  if (base) { try { const url = new URL(base); if (!['http:','https:'].includes(url.protocol)) throw 0; base = url.origin; } catch { base = ''; } }
+  if (base) { try { const url = new URL(base); if (!['http:','https:'].includes(url.protocol) || url.username || url.password) throw 0; base = url.origin + url.pathname.replace(/\/$/,''); } catch { base = ''; } }
+  if (['localhost','127.0.0.1','[::1]'].includes(location.hostname)) base = '';
   let menu = { ...(window.MILANO_MENU || { categories:[], items:[] }), settings:{ acceptingOrders:false }, slots:[] };
   let online = false, category = menu.categories[0]?.id || '', shown = 24, search = '', submitting = false, trackingBusy = false, catalogueVisible = false;
   let cart = storage.get('m168-cart', []);
@@ -17,10 +19,14 @@
   cart = cart.filter((line,i) => cart.findIndex(other => other.id === line.id) === i);
   let lastOrder = storage.get('m168-last-order', null);
   let pending = storage.get('m168-pending', null);
-  let toastTimer;
+  let toastTimer, menuLoadPromise, checkedAt = 0, reviewUntil = 0;
   const bag = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 11h16l2 17H6zM12 12V8a4 4 0 0 1 8 0v4"/></svg>';
   const valid = dish => dish?.available && Number.isSafeInteger(dish.priceCents) && dish.priceCents > 0;
-  const canOrder = () => smsMode || (online && menu.settings.acceptingOrders);
+  const canOrder = () => smsMode ? (!liveRequired || (online && menu.settings.acceptingMessages !== false)) : (online && menu.settings.acceptingOrders);
+  const photoUrl = value => {
+    if (!/^\/uploads\/[a-f0-9-]{36}\.(?:jpg|png)$/.test(value || '')) return '';
+    return base ? base + value : new URL(value.slice(1),new URL('.',location.href)).href;
+  };
   const pdfUrl = page => `${encodeURIComponent(menu.source || 'menu168.pdf')}#page=${Number(page)}`;
   const lines = () => cart.map(line => ({ ...line, dish: menu.items.find(item => item.id === line.id) }));
   const total = () => lines().reduce((sum,line) => sum + (valid(line.dish) ? line.dish.priceCents * line.quantity : 0), 0);
@@ -36,7 +42,12 @@
   }
   function renderNotice() {
     const notice = $('#connection-notice'); notice.classList.toggle('live', canOrder());
-    if (smsMode) { notice.textContent = 'Scegli i tuoi piatti e invia il riepilogo via SMS o WhatsApp. Il ristorante confermerà l’ordine e l’orario di ritiro.'; return; }
+    if (smsMode) {
+      if (liveRequired && !online) notice.innerHTML = 'Disponibilità dei piatti non verificata. Il carrello è temporaneamente sospeso. <button type="button" data-action="reconnect">Riprova</button> oppure chiama +39 3425751557.';
+      else if (liveRequired && !canOrder()) notice.textContent = 'Gli ordini via messaggio sono momentaneamente sospesi. Per informazioni chiama +39 3425751557.';
+      else notice.textContent = 'Scegli i tuoi piatti e invia il riepilogo via SMS o WhatsApp. Il ristorante confermerà l’ordine e l’orario di ritiro.';
+      return;
+    }
     if (!online) notice.innerHTML = 'Puoi consultare il menu. Gli ordini online sono temporaneamente non disponibili. <button type="button" data-action="reconnect">Riprova</button>';
     else if (!menu.settings.acceptingOrders) notice.textContent = 'Stiamo preparando il nostro servizio asporto online. Puoi già esplorare il menu. Per informazioni: +39 3425751557.';
     else if (menu.items.some(item => item.priceCents === null)) notice.textContent = 'Ordina i piatti con prezzo disponibile. Stiamo aggiornando il listino asporto delle altre specialità.';
@@ -54,7 +65,8 @@
     $('#dish-list').innerHTML = items.slice(0,shown).map(item => {
       const count = cart.find(line => line.id === item.id)?.quantity || 0;
       const label = !item.available ? 'Esaurito' : item.priceCents === null ? 'In arrivo' : !canOrder() ? 'Non attivo' : count ? `Aggiungi · ${count}` : '+ Aggiungi';
-      return `<article class="dish-card" data-dish="${escape(item.id)}"><div><span class="dish-code">N. ${escape(item.code)}</span><h4>${escape(item.name)}</h4>${item.description ? `<p>${escape(item.description)}</p>` : ''}${item.sourcePage ? `<a class="dish-source" href="${pdfUrl(item.sourcePage)}" target="_blank" rel="noopener" aria-label="Ingredienti di ${escape(item.name)} nel PDF">Ingredienti nel PDF</a>` : ''}</div><div class="dish-action">${item.priceCents === null ? '<span class="dish-unpriced">Prezzo asporto<br>in aggiornamento</span>' : `<span class="dish-price">${money(item.priceCents)}</span>`}<button type="button" class="add-dish" data-add="${escape(item.id)}" aria-label="Aggiungi ${escape(item.name)}" ${!canOrder() || !valid(item) || count >= 20 ? 'disabled' : ''}>${label}</button></div></article>`;
+      const photo = photoUrl(item.imageUrl);
+      return `<article class="dish-card ${photo ? 'has-photo' : ''}" data-dish="${escape(item.id)}">${photo ? `<img class="dish-photo" src="${escape(photo)}" alt="${escape(item.name)}" width="108" height="108" loading="lazy" decoding="async">` : ''}<div class="dish-copy"><span class="dish-code">N. ${escape(item.code)}</span><h4>${escape(item.name)}</h4>${item.description ? `<p>${escape(item.description)}</p>` : ''}${item.sourcePage ? `<a class="dish-source" href="${pdfUrl(item.sourcePage)}" target="_blank" rel="noopener" aria-label="Ingredienti di ${escape(item.name)} nel PDF">Ingredienti nel PDF</a>` : ''}</div><div class="dish-action">${item.priceCents === null ? '<span class="dish-unpriced">Prezzo asporto<br>in aggiornamento</span>' : `<span class="dish-price">${money(item.priceCents)}</span>`}<button type="button" class="add-dish" data-add="${escape(item.id)}" aria-label="Aggiungi ${escape(item.name)}" ${!canOrder() || !valid(item) || count >= 20 ? 'disabled' : ''}>${label}</button></div></article>`;
     }).join('') || '<p class="empty-results">Nessun piatto trovato. Prova un’altra ricerca o categoria.</p>';
     if (items.length > shown) $('#dish-list').insertAdjacentHTML('beforeend', `<div class="dish-pagination"><button type="button" data-action="more">Mostra altri piatti (${items.length-shown})</button></div>`);
   }
@@ -73,6 +85,7 @@
     document.querySelectorAll('[data-whatsapp-order]').forEach(link => link.href = contact.whatsappLink(text || inquiry));
   }
   async function copyOrder() {
+    if (liveRequired) await loadMenu({notify:true});
     if (!ready()) return;
     const text = contact.orderText(lines().map(line => ({ ...line.dish, quantity:line.quantity })));
     try { await navigator.clipboard.writeText(text); toast('Riepilogo copiato. Incollalo nel messaggio al ristorante.'); }
@@ -80,14 +93,40 @@
   }
   function saveCart() { storage.set('m168-cart',cart); renderCart(); renderDishes(); }
   async function loadMenu({ notify = false } = {}) {
+    if (menuLoadPromise) return menuLoadPromise;
+    menuLoadPromise = updateMenu(notify).finally(() => { menuLoadPromise = null; });
+    return menuLoadPromise;
+  }
+  async function updateMenu(notify) {
     const oldPrices = new Map(menu.items.map(item => [item.id,item.priceCents]));
     try {
       if (location.protocol === 'file:' && !base) throw new Error('Static browsing');
-      menu = await api('/api/menu'); online = true;
+      const next = await api('/api/menu');
+      if (!Array.isArray(next.items) || !Array.isArray(next.categories) || !next.settings) throw new Error('Menu non valido.');
+      menu = next; online = true; checkedAt = Date.now(); reviewUntil = 0;
       const changed = cart.some(line => oldPrices.has(line.id) && oldPrices.get(line.id) !== menu.items.find(item => item.id === line.id)?.priceCents);
       if (notify && changed) toast('Il menu è stato aggiornato. Controlla prezzi e disponibilità.');
     } catch { online = false; }
     renderNotice(); renderCategories(); renderDishes(); renderCart();
+    if ($('#message-review-dialog')?.open && !ready()) { $('#message-review-dialog').close(); toast('Un piatto non è disponibile o il servizio è sospeso. Controlla il carrello.'); }
+    return online;
+  }
+  async function reviewMessage(channel) {
+    const snapshot = JSON.stringify(lines().map(line => [line.id,line.quantity,line.dish?.name,line.dish?.priceCents]));
+    if (liveRequired) await loadMenu({notify:true});
+    if (!ready()) return toast('Controlla la disponibilità dei piatti nel carrello.');
+    if (!liveRequired) {
+      const text = contact.orderText(lines().map(line => ({...line.dish,quantity:line.quantity})));
+      if (channel === 'whatsapp') window.open(contact.whatsappLink(text),'_blank','noopener');
+      else location.href = contact.smsLink(text);
+      return;
+    }
+    const text = contact.orderText(lines().map(line => ({...line.dish,quantity:line.quantity})));
+    $('#message-review-summary').innerHTML = overview(lines().map(line => ({...line.dish,quantity:line.quantity})),total());
+    $('#message-review-info').textContent = snapshot === JSON.stringify(lines().map(line => [line.id,line.quantity,line.dish?.name,line.dish?.priceCents])) ? 'Disponibilità verificata. Invia la richiesta e attendi la conferma del ristorante.' : 'Il menu è cambiato: controlla il riepilogo aggiornato prima di inviare.';
+    $('#review-send-sms').href = contact.smsLink(text); $('#review-send-whatsapp').href = contact.whatsappLink(text);
+    reviewUntil = checkedAt + 15000;
+    if (!$('#message-review-dialog').open) $('#message-review-dialog').showModal();
   }
   function overview(items, value) { return `<div class="checkout-overview">${items.map(line => `<p><span>${line.quantity} × ${escape(line.name)}</span><span>${money(line.priceCents*line.quantity)}</span></p>`).join('')}<p class="checkout-total"><span>Totale al ritiro</span><span>${money(value)}</span></p></div>`; }
   function refreshCheckout() {
@@ -140,6 +179,10 @@
     } finally { submitting = false; $('#submit-order').disabled = false; $('#submit-order').textContent = 'Invia ordine'; }
   });
   document.addEventListener('click',event => {
+    const reviewLink = event.target.closest('#review-send-sms, #review-send-whatsapp');
+    if (reviewLink && liveRequired && (!ready() || Date.now() > reviewUntil)) { event.preventDefault(); reviewMessage(reviewLink.id === 'review-send-whatsapp' ? 'whatsapp' : 'sms'); return; }
+    const messageLink = event.target.closest('[data-send-sms], [data-send-whatsapp]');
+    if (messageLink && liveRequired) { event.preventDefault(); reviewMessage(messageLink.hasAttribute('data-send-whatsapp') ? 'whatsapp' : 'sms'); return; }
     const button = event.target.closest('button'); if (!button || button.disabled) return;
     if (button.hasAttribute('data-close')) { if (submitting) return toast('Attendi il completamento dell’invio.'); button.closest('dialog').close(); }
     if (button.dataset.category) { category = button.dataset.category; shown = 24; document.querySelectorAll('[data-category]').forEach(item => { item.classList.toggle('active',item.dataset.category === category); item.setAttribute('aria-pressed',String(item.dataset.category === category)); }); renderDishes(); }
@@ -165,6 +208,7 @@
   $('#checkout-dialog').addEventListener('cancel',event => { if (submitting) event.preventDefault(); });
   document.addEventListener('visibilitychange',() => { if (!document.hidden && !submitting) { loadMenu({ notify:true }); if (!smsMode && $('#status-dialog').open) track(); } });
   if (!smsMode) setInterval(() => { if (!document.hidden && $('#status-dialog').open) track(); },30000);
+  if (liveRequired) setInterval(() => { if (!document.hidden && !submitting) loadMenu({notify:true}); },30000);
   if ('IntersectionObserver' in window) new IntersectionObserver(entries => { catalogueVisible = entries[0].isIntersecting; $('#mobile-cart-button').hidden = !cart.length && !catalogueVisible; }).observe($('#ordina'));
   else { catalogueVisible = true; }
   renderCategories(); renderDishes(); renderCart(); loadMenu();

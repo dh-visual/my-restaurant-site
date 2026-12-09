@@ -7,11 +7,11 @@
   <meta name="description" content="Sushi, dim sum e cucina fusion da asporto. Scegli i tuoi piatti, ordina online e ritira da Milano 168 a Milano.">
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="stylesheet" href="style.css?v=20261210-menu-bg">
-  <link rel="stylesheet" href="ordering.css">
-  <script src="ordering-config.js" defer></script>
+  <link rel="stylesheet" href="ordering.css?v=20261210-live-menu">
+  <script src="ordering-config.js?v=20261210-live-menu" defer></script>
   <script src="contact-links.js" defer></script>
   <script src="menu-data.js" defer></script>
-  <script src="ordering.js?v=20261210-footer" defer></script>
+  <script src="ordering.js?v=20261210-live-menu" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body class="dark-navbar ordering-page">
@@ -58,6 +58,7 @@
     <form id="checkout-form" class="order-form"><div id="checkout-summary"></div><label>Nome e cognome<input name="customerName" required minlength="2" maxlength="80" autocomplete="name"></label><label>Numero di telefono<input name="phone" type="tel" required minlength="6" maxlength="30" autocomplete="tel" placeholder="Il tuo recapito"></label><label>Quando vuoi ritirare?<select name="pickupAt" required><option value="">Seleziona un orario</option></select></label><p class="form-hint">Orari locali del ristorante · Milano.</p><label>Note per la cucina <span class="optional">(facoltative)</span><textarea name="notes" maxlength="500" rows="3" placeholder="Preferenze o richieste per il tuo ordine"></textarea></label><p class="form-hint">Per allergie, chiama il ristorante prima di inviare l’ordine. Nome e telefono saranno usati per gestire il ritiro.</p><p id="checkout-error" class="form-error" role="alert"></p><button id="submit-order" type="submit" class="order-button full-width">Invia ordine</button><p class="checkout-footnote">Pagamento al ritiro · L’ordine deve essere confermato dal ristorante.</p></form>
   </dialog>
   <dialog id="status-dialog" class="order-dialog" aria-labelledby="status-title"><div class="dialog-bar"><div><p class="order-eyebrow">MILANO 168 · ASPORTO</p><h2 id="status-title">Il tuo ordine</h2></div><button type="button" class="dialog-close" data-close aria-label="Chiudi">×</button></div><div id="order-status-content"></div><p id="tracking-error" class="form-error" role="alert"></p><button type="button" id="refresh-order" class="order-button full-width">Aggiorna stato</button></dialog>
+  <dialog id="message-review-dialog" class="order-dialog" aria-labelledby="message-review-title"><div class="dialog-bar"><h2 id="message-review-title">Controlla il tuo ordine</h2><button type="button" class="dialog-close" data-close aria-label="Chiudi">×</button></div><div id="message-review-summary"></div><p id="message-review-info"></p><div class="message-review-links"><a id="review-send-sms" class="order-button" href="#">Apri SMS</a><a id="review-send-whatsapp" class="order-button secondary" href="#" target="_blank" rel="noopener noreferrer">Apri WhatsApp</a></div><p class="cart-footnote">Invia il messaggio dall’app e attendi la conferma del ristorante.</p></dialog>
   <div id="order-toast" class="order-toast" role="status"></div>
   <footer class="footer-info"><div class="footer-columns"><div class="footer-column"><h4>DOVE SIAMO</h4><p>Milano 168<br>Viale Edoardo Jenner, 29<br>20158 Milano</p></div><div class="footer-column"><h4>ORARI</h4><p>Aperti tutti i giorni<br>18:30-23:30</p></div><div class="footer-column"><h4>CONTATTI</h4><p>Tel: <a href="tel:+393425751557">+39 3425751557</a></p></div><div class="footer-column icon-only"><a href="https://www.instagram.com/168_chinese_township/" target="_blank" rel="noopener noreferrer"><img src="images/insicon.png" alt="Instagram" loading="lazy"></a></div></div></footer>
   <div id="menuSlideImage" class="menu-slide-image">
