@@ -27,7 +27,7 @@
     if (!/^\/uploads\/[a-f0-9-]{36}\.(?:jpg|png)$/.test(value || '')) return '';
     return base ? base + value : new URL(value.slice(1),new URL('.',location.href)).href;
   };
-  const pdfUrl = page => `${encodeURIComponent(menu.source || 'menu168.pdf')}#page=${Number(page)}`;
+  const placeholderPhoto = 'images/dish-placeholder.svg?v=20261210';
   const lines = () => cart.map(line => ({ ...line, dish: menu.items.find(item => item.id === line.id) }));
   const total = () => lines().reduce((sum,line) => sum + (valid(line.dish) ? line.dish.priceCents * line.quantity : 0), 0);
   const ready = () => canOrder() && cart.length > 0 && lines().every(line => valid(line.dish)) && cart.reduce((n,l) => n+l.quantity,0) <= 100;
@@ -66,8 +66,12 @@
       const count = cart.find(line => line.id === item.id)?.quantity || 0;
       const label = !item.available ? 'Esaurito' : item.priceCents === null ? 'In arrivo' : !canOrder() ? 'Non attivo' : count ? `Aggiungi · ${count}` : '+ Aggiungi';
       const photo = photoUrl(item.imageUrl);
-      return `<article class="dish-card ${photo ? 'has-photo' : ''}" data-dish="${escape(item.id)}">${photo ? `<img class="dish-photo" src="${escape(photo)}" alt="${escape(item.name)}" width="108" height="108" loading="lazy" decoding="async">` : ''}<div class="dish-copy"><span class="dish-code">N. ${escape(item.code)}</span><h4>${escape(item.name)}</h4>${item.description ? `<p>${escape(item.description)}</p>` : ''}${item.sourcePage ? `<a class="dish-source" href="${pdfUrl(item.sourcePage)}" target="_blank" rel="noopener" aria-label="Ingredienti di ${escape(item.name)} nel PDF">Ingredienti nel PDF</a>` : ''}</div><div class="dish-action">${item.priceCents === null ? '<span class="dish-unpriced">Prezzo asporto<br>in aggiornamento</span>' : `<span class="dish-price">${money(item.priceCents)}</span>`}<button type="button" class="add-dish" data-add="${escape(item.id)}" aria-label="Aggiungi ${escape(item.name)}" ${!canOrder() || !valid(item) || count >= 20 ? 'disabled' : ''}>${label}</button></div></article>`;
+      return `<article class="dish-card has-photo" data-dish="${escape(item.id)}"><img class="dish-photo" src="${escape(photo || placeholderPhoto)}" alt="${photo ? escape(item.name) : ''}" width="112" height="96" loading="lazy" decoding="async"><div class="dish-copy"><span class="dish-code">N. ${escape(item.code)}</span><h4>${escape(item.name)}</h4>${item.description ? `<p>${escape(item.description)}</p>` : ''}</div><div class="dish-action">${item.priceCents === null ? '<span class="dish-unpriced">Prezzo asporto<br>in aggiornamento</span>' : `<span class="dish-price">${money(item.priceCents)}</span>`}<button type="button" class="add-dish" data-add="${escape(item.id)}" aria-label="Aggiungi ${escape(item.name)}" ${!canOrder() || !valid(item) || count >= 20 ? 'disabled' : ''}>${label}</button></div></article>`;
     }).join('') || '<p class="empty-results">Nessun piatto trovato. Prova un’altra ricerca o categoria.</p>';
+    $('#dish-list').querySelectorAll('.dish-photo').forEach(image => image.addEventListener('error', () => {
+      image.alt = '';
+      image.src = placeholderPhoto;
+    }, { once:true }));
     if (items.length > shown) $('#dish-list').insertAdjacentHTML('beforeend', `<div class="dish-pagination"><button type="button" data-action="more">Mostra altri piatti (${items.length-shown})</button></div>`);
   }
   function renderCart() {

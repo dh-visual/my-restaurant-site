@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="192" viewBox="0 0 224 192">
+  <rect width="224" height="192" fill="#eee7dd"/>
+  <g fill="none" stroke="#b39570" stroke-width="2" stroke-linecap="round">
+    <ellipse cx="105" cy="82" rx="41" ry="30"/>
+    <ellipse cx="105" cy="82" rx="30" ry="21" opacity=".55"/>
+    <path d="m135 49 34 57m-25-61 34 57"/>
+    <path d="M94 81q11-12 22 0m-22 5q11-12 22 0" opacity=".7"/>
+  </g>
+  <text x="112" y="147" text-anchor="middle" fill="#8b7964" font-family="Arial,sans-serif" font-size="13" letter-spacing="1">Foto in arrivo</text>
+</svg>
