@@ -9,8 +9,6 @@
   const storage = { get(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } }, set(key,value) { try { localStorage.setItem(key,JSON.stringify(value)); } catch { /* Private browsing can disable storage. */ } } };
   let base = String(window.ORDERING_CONFIG?.apiBase || '').replace(/\/$/,'');
   if (base) { try { const url = new URL(base); if (!['http:','https:'].includes(url.protocol)) throw 0; base = url.origin; } catch { base = ''; } }
-  if (base) $('#admin-link').href = `${base}/admin.html`;
-  else if (location.hostname.endsWith('.github.io')) $('#admin-link').hidden = true;
   let menu = { ...(window.MILANO_MENU || { categories:[], items:[] }), settings:{ acceptingOrders:false }, slots:[] };
   let online = false, category = menu.categories[0]?.id || '', shown = 24, search = '', submitting = false, trackingBusy = false, catalogueVisible = false;
   let cart = storage.get('m168-cart', []);
