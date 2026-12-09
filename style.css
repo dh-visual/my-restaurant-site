@@ -494,6 +494,13 @@ body.dark-navbar .btn-prenota {
   gap: 20px;
 }
 
+/* Preserve the original portrait layout when cropping the taller stock photo. */
+.home-page .chef-left .chef-photo {
+  aspect-ratio: 1024 / 1203;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
 .decor-icon {
   width: 50px;
   height: auto;
