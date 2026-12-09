@@ -26,3 +26,12 @@
 - Source image: `https://images.pexels.com/photos/10432744/pexels-photo-10432744.jpeg`
 - License: [Pexels License](https://www.pexels.com/license/), including commercial website use.
 - Downloaded on 2026-12-10 using the source CDN's center crop at 743 × 585 and 2229 × 1755 pixels. The original banner's aspect ratio and page dimensions are preserved. No color filters or generated content are applied.
+
+## Homepage featured sushi dish
+
+- Local assets: `images/dish1.jpg` and `images/dish1-large.jpg`
+- Photographer: Ivan S
+- Source: [Sushi Rolls on White Ceramic Plate — Pexels](https://www.pexels.com/photo/sushi-rolls-on-white-ceramic-plate-8951179/)
+- Source image: `https://images.pexels.com/photos/8951179/pexels-photo-8951179.jpeg`
+- License: [Pexels License](https://www.pexels.com/license/), including commercial website use.
+- Downloaded on 2026-12-10 using the source CDN's center crop at 743 × 577 and 2229 × 1731 pixels. The original image's aspect ratio is preserved. No color filters or generated content are applied.
