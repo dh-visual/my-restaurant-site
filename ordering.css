@@ -79,3 +79,5 @@
 @media(max-width:600px){.dish-card.has-photo{grid-template-columns:88px minmax(0,1fr);column-gap:12px;row-gap:12px}.dish-photo{width:88px;height:76px}.dish-card.has-photo .dish-action{grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}.dish-card.has-photo .dish-price{margin:0}}
 @media(max-width:768px){.ordering-page .hamburger-icon{width:28px;height:20px}.ordering-page .menu-toggle{min-width:44px;min-height:44px;top:18px}}
 @media(max-width:600px){.category-rail{top:80px}.dish-card p,.order-service p,.order-notice{font-size:.875rem}.add-dish,.add-dish:disabled{font-size:.875rem!important}.order-heading-bottom p{font-size:1rem}}
+
+.status-pill.confirmed{background:#e5eee2;color:#406037}.status-pill.no_show{background:#eee9e4;color:#746457}

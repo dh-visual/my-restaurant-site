@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prenota il tuo tavolo - Milano 168</title>
+  <meta name="description" content="Prenota un tavolo da Milano 168 a Milano. Scegli giorno, orario e numero di persone per pranzo o cena e invia la tua richiesta al ristorante.">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="style.css?v=20261211-reservations">
+  <link rel="stylesheet" href="ordering.css?v=20261211-reservations">
+  <link rel="stylesheet" href="reservation.css?v=20261211-reservations">
+  <script src="ordering-config.js?v=20261210-live-menu" defer></script>
+  <script src="reservation.js?v=20261211-reservations" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body class="dark-navbar reservation-page">
+  <header class="main-header"><nav class="navbar">
+    <div class="navbar-left clickable-area menu-toggle" id="menuToggleContainer" role="button" tabindex="0" aria-label="Apri il menu di navigazione"><img src="images/hamburger-icon-black.png" alt="" class="hamburger-icon" id="hamburgerIcon"><span class="btn-prenota menu-text">MENU</span></div>
+    <div class="navbar-center"><a href="index.html" class="logo-link"><img src="images/168_logo.png" alt="Milano 168" class="logo"></a></div>
+    <div class="navbar-right"><a href="prenota.html" class="btn-prenota">PRENOTA</a></div>
+  </nav></header>
+  <main class="reservation-main">
+    <div class="reservation-heading"><p class="order-eyebrow">MILANO 168 · A TAVOLA, INSIEME</p><h1>Prenota il tuo tavolo.</h1><p>Un momento da condividere, a pranzo o a cena.<br>Viale Edoardo Jenner, 29 · Milano</p></div>
+    <div class="reservation-card">
+      <ol id="reservation-progress" class="reservation-progress" aria-label="Passaggi della prenotazione"><li aria-current="step"><span>1</span>Dati di prenotazione</li><li><span>2</span>Dati di contatto</li><li><span>3</span>Riepilogo e invio</li></ol>
+      <form id="reservation-form" class="reservation-form" novalidate>
+        <section class="reservation-step" data-step="1" aria-labelledby="booking-step-title">
+          <h2 id="booking-step-title" tabindex="-1">1. La tua visita</h2>
+          <div class="reservation-fields booking-fields"><div><label for="reservation-guests">N. persone *</label><div class="guest-control"><button type="button" data-guests="-1" aria-label="Meno persone">−</button><input id="reservation-guests" name="guests" type="number" min="1" max="12" value="2" required aria-label="Numero di persone"><button type="button" data-guests="1" aria-label="Più persone">+</button></div></div><label for="reservation-date">Data *<input id="reservation-date" type="date" name="date" required disabled></label></div>
+          <p id="reservation-guest-hint" class="reservation-hint">Per gruppi numerosi, chiamaci al +39 3425751557.</p>
+          <fieldset class="reservation-times"><legend>Orario di arrivo *</legend><div id="reservation-times"><p class="reservation-hint" role="status">Caricamento degli orari…</p></div></fieldset>
+          <p class="reservation-hint">Orari locali del ristorante · Milano (Europe/Rome). La disponibilità del tavolo sarà verificata dal ristorante.</p>
+        </section>
+        <section class="reservation-step" data-step="2" aria-labelledby="contact-step-title" hidden>
+          <h2 id="contact-step-title" tabindex="-1">2. Come possiamo contattarti?</h2>
+          <div class="reservation-fields"><label>Nome *<input name="firstName" autocomplete="given-name" required maxlength="80"></label><label>Cognome *<input name="lastName" autocomplete="family-name" required maxlength="80"></label><label>Telefono *<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required minlength="6" maxlength="30" placeholder="+39 …"></label><label>Email (facoltativa)<input name="email" type="email" autocomplete="email" maxlength="120" placeholder="nome@esempio.it"></label></div>
+          <p class="reservation-hint">Ti contatteremo al numero indicato per confermare la richiesta. L’invio non conferma automaticamente il tavolo.</p>
+        </section>
+        <section class="reservation-step" data-step="3" aria-labelledby="review-step-title" hidden>
+          <h2 id="review-step-title" tabindex="-1">3. Tutto pronto?</h2>
+          <div id="reservation-summary" class="reservation-summary"></div>
+          <label>Vuoi aggiungere una nota? (facoltativa)<textarea name="notes" maxlength="500" rows="3" placeholder="Es. un seggiolone o una richiesta particolare"></textarea></label>
+          <p class="reservation-hint">Per allergie o intolleranze, parla con il personale prima di ordinare.</p>
+          <label class="reservation-consent"><input name="consent" type="checkbox" required><span>Ho letto l’<button type="button" id="open-reservation-privacy">informativa sui dati</button> e chiedo di essere contattato per questa prenotazione. *</span></label>
+          <p class="reservation-small-print">La richiesta arriverà al ristorante come <strong>da confermare</strong>. Attendi la conferma prima di considerare prenotato il tavolo.</p>
+        </section>
+        <div class="reservation-trap" aria-hidden="true"><label>Sito web<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p id="reservation-error" class="reservation-error" role="alert"></p>
+        <div class="reservation-form-actions"><button id="reservation-back" type="button" class="order-text-button" hidden>Indietro</button><button id="reservation-retry" type="button" class="order-text-button" hidden>Riprova</button><button id="reservation-next" type="button" class="order-button" disabled>Avanti</button><button id="reservation-submit" type="submit" class="order-button" hidden>Invia richiesta</button></div>
+        <noscript><p class="reservation-small-print">Per prenotare online attiva JavaScript, oppure chiama <a href="tel:+393425751557">+39 3425751557</a>.</p></noscript>
+      </form>
+      <section id="reservation-receipt" class="reservation-receipt" aria-labelledby="receipt-title" hidden><span id="reservation-status" class="status-pill pending"></span><h2 id="receipt-title" tabindex="-1">Richiesta ricevuta.</h2><p id="receipt-message"></p><div id="receipt-summary" class="reservation-summary"></div><p id="receipt-refresh" role="status"></p><div class="reservation-receipt-actions"><button id="receipt-update" type="button" class="order-button secondary">Aggiorna stato</button><button id="reservation-new" type="button" class="order-text-button">Nuova richiesta</button></div><p class="reservation-small-print">Per modificare o annullare una richiesta, chiama <a href="tel:+393425751557">+39 3425751557</a> e indica il riferimento.</p></section>
+    </div>
+    <p class="reservation-contact">Preferisci parlare con noi? <a href="tel:+393425751557">+39 3425751557</a><br>Ogni giorno · Pranzo 12:00–15:00 · Cena 18:30–23:30</p>
+  </main>
+  <footer class="footer-info"><div class="footer-columns"><div class="footer-column"><h4>DOVE SIAMO</h4><p>Milano 168<br>Viale Edoardo Jenner, 29<br>20158 Milano</p></div><div class="footer-column"><h4>ORARI</h4><p>Aperti tutti i giorni<br>12:00–15:00<br>18:30–23:30</p></div><div class="footer-column"><h4>CONTATTI</h4><p>Tel: <a href="tel:+393425751557">+39 3425751557</a></p></div><div class="footer-column icon-only"><a href="https://www.instagram.com/168_chinese_township/" target="_blank" rel="noopener noreferrer"><img src="images/insicon.png" alt="Instagram" loading="lazy"></a></div></div></footer>
+  <div id="menuSlideImage" class="menu-slide-image">
+    <img src="images/menu-slide.jpg?v=20261210" alt="">
+    <header class="main-header overlay-header"><nav class="navbar"><div class="navbar-left clickable-area menu-toggle" id="menuToggleOverlay" role="button" tabindex="0" aria-label="Chiudi il menu di navigazione"><img src="images/hamburger-icon-white.png" alt="" class="hamburger-icon"><span class="btn-prenota menu-text">MENU</span></div><div class="navbar-center"><a href="index.html" class="logo-link"><img src="images/168_logo.png" alt="Milano 168" class="logo"></a></div><div class="navbar-right"><a href="prenota.html" class="btn-prenota">PRENOTA</a></div></nav></header>
+    <div id="menu-page" class="menu-page"><div class="menu-links"><div><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="filosofia.html">Filosofia</a></div><div><a href="location.html">Location</a><a href="contatti.html">Contatti</a><a href="prenota.html" class="menu-reservation-link">PRENOTA</a></div></div></div>
+  </div>
+
+  <dialog id="reservation-privacy" class="order-dialog reservation-privacy" aria-labelledby="reservation-privacy-title"><div class="dialog-bar"><h2 id="reservation-privacy-title">I tuoi dati, la tua prenotazione.</h2><button class="dialog-close" id="close-reservation-privacy" type="button" aria-label="Chiudi">×</button></div><p>Milano 168, Viale Edoardo Jenner 29, Milano, usa nome, contatti e dettagli della visita per gestire questa richiesta e contattarti in merito alla prenotazione. I dati non saranno usati per comunicazioni promozionali.</p><p>Nome, cognome, telefono e dettagli della visita sono necessari; email e note sono facoltative. Evita di inserire informazioni sensibili nelle note.</p><p>Per informazioni, modifiche o richieste relative ai tuoi dati, contatta il ristorante al <a href="tel:+393425751557">+39 3425751557</a>.</p></dialog>
+</body></html>

@@ -2526,3 +2526,9 @@ body.home-page.dark-navbar .menu-toggle:hover .menu-text {
     margin-left: 6px;
   }
 }
+
+/* A dedicated reservation entry follows Contatti on every screen. */
+.menu-links .menu-reservation-link{border:1px solid #d5b27c;border-radius:3px;color:#edcf9f;padding:14px 28px;font:400 clamp(1rem,2vw,1.5rem)/1.2 Arial,sans-serif;letter-spacing:2px;align-self:center}
+.menu-links .menu-reservation-link::after{display:none}.menu-links .menu-reservation-link:hover{background:#d5b27c;color:#30251a}
+@media(max-width:768px){.menu-toggle{min-width:44px;min-height:44px}.hamburger-icon{width:28px;height:20px;object-fit:contain}}
+@media(max-width:768px){.menu-page{padding:80px 0 22px}.menu-links{max-height:calc(100dvh - 110px);overflow-y:auto;scrollbar-width:thin}.menu-page.active .menu-links{pointer-events:auto}.menu-links>div{gap:8px}.menu-links a{font-size:clamp(1.65rem,6.5vw,2.2rem)!important;margin:6px 0}.menu-links .menu-reservation-link{font:400 1rem/1.2 Arial,sans-serif!important;letter-spacing:2px;margin-top:16px;padding:13px 30px}.reservation-page .hamburger-icon{width:28px;height:20px;object-fit:contain}}
